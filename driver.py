@@ -15,12 +15,15 @@ async def input_loop(chat):
             command = user_input[1:]
             if command == "quit":
                 return
+            elif command == "save":
+                await chat.save_data()
+                print("\nMemory Saved.\n")
             else:
                 print("\nInvalid Command\n")
                 continue
-
-        response = await chat.get_response(user_input)
-        print(f"\n{response}", flush=True)
+        else:
+            response = await chat.get_response(user_input)
+            print(f"{response}", flush=True)
 
     print("\nGoodbye.")
 

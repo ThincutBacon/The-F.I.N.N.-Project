@@ -43,10 +43,23 @@ class Chat:
         loading_task = asyncio.create_task(output_handling.print_loading())
         response = await self.client.chat(self.data["model"], messages=messages)
         loading_task.cancel()
+        await loading_task
 
         response_message = {"role": response["message"]["role"], "content": response["message"]["content"]}
 
+        await self.save_to_memory(user_message, response_message)
+
+        return response["message"]["content"]
+
+    async def save_to_memory(self, user_message, response_message):
         self.data["memory"].append(user_message)
         self.data["memory"].append(response_message)
 
-        return response["message"]["content"]
+        while len(self.data["memory"]) > 10:
+            self.data["memory"].pop(0)
+
+    async def save_data(self):
+
+        loading_task = asyncio.create_task(output_handling.print_loading())
+        file_handling.save_json(self.data, "./memory/memory.json")
+        loading_task.cancel()
