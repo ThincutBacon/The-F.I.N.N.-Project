@@ -37,7 +37,7 @@ def save_json(data, file_name):
     """
     try:
         with open(file_name, "w") as file:
-            json.dump(data, file)
+            json.dump(data, file, indent=4)
 
     except IOError:
         print("File not found.")
