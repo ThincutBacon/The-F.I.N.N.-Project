@@ -23,7 +23,7 @@ async def input_loop(chat):
                 continue
         else:
             response = await chat.get_response(user_input)
-            print(f"{response}", flush=True)
+            print(f"F.I.N.N.:\n{response}", flush=True)
 
     print("\nGoodbye.")
 
