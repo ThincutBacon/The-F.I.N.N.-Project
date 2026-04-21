@@ -10,7 +10,6 @@ Apr 20, 2025
 
 import asyncio
 import sys
-import time
 
 async def print_loading():
     try:
@@ -18,9 +17,12 @@ async def print_loading():
         i = 0
         while True:
             print(f"{load_chars[i]}")
-            time.sleep(0.1)
+            await asyncio.sleep(0.1)
             sys.stdout.write("\033[F\033[K")
-            i += 1
+            if i < 3:
+                i += 1
+            else:
+                i = 0
 
     except asyncio.CancelledError:
         print("\n")
