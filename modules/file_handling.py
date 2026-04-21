@@ -15,7 +15,7 @@ def open_json(file_name):
     Opens a json file and returns data.
 
     :param file_name: A string of the name of the file.
-    :return: If file is successfully opened, the contents of it as a string, otherwise, an empty string.
+    :return: If successful, returns a dictionary containing data, otherwise, None.
     """
     try:
         with open(file_name, "r") as file:
@@ -25,5 +25,20 @@ def open_json(file_name):
 
     except IOError:
         print("File not found.")
+        return None
 
-    return None
+
+def save_json(data, file_name):
+    """
+    Saves data as a json file.
+
+    :param data: A dictionary.
+    :param file_name: A string of the name of the file.
+    """
+    try:
+        with open(file_name, "w") as file:
+            json.dump(data, file)
+
+    except IOError:
+        print("File not found.")
+        return
