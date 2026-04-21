@@ -25,4 +25,4 @@ async def print_loading():
                 i = 0
 
     except asyncio.CancelledError:
-        print("\n")
+        sys.stdout.write("\033[F\033[K\n")
