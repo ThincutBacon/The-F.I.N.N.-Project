@@ -1,48 +1,38 @@
 import asyncio
-import json
 
-from ollama import AsyncClient
+from modules import input_handling
+from classes.Chat import Chat
 
-from modules import file_handling
 
-async def loading():
-    try:
-        print("Loading...")
-        while True:
-            print(".")
-            await asyncio.sleep(0.1)
-    except asyncio.CancelledError:
-        print("\n")
+async def input_loop(chat):
+    print("F.I.N.N. is now online.", flush=True)
 
-async def main():
-    client = AsyncClient()
-
-    print("F.I.N.N. is now online.\n")
     while True:
+        print("\n> ", end="", flush=True)
         user_input = input()
-        if user_input[0] == "/":
-            if user_input[1:] == "quit":
-                break
+
+        if input_handling.is_command(user_input):
+            command = user_input[1:]
+            if command == "quit":
+                return
             else:
                 print("\nInvalid Command\n")
-        else:
-            print("Input Received: " + user_input + "\n")
+                continue
 
-            loading_task = asyncio.create_task(loading())
-
-            messages = [
-                {"role": "system", "content": "Your name is F.I.N.N. which stands for Friendly Interactive Neural Network, but just Finn is fine."},
-                {"role": "user", "content": user_input},
-            ]
-
-            response = await client.chat("phi", messages=messages)
-
-            loading_task.cancel()
-
-            print(response["message"]['content'])
+        response = await chat.get_response(user_input)
+        print(f"\n{response}", flush=True)
 
     print("\nGoodbye.")
 
+
+def main():
+    chat = Chat()
+    if chat is None:
+        print("F.I.N.N. has failed to run.")
+    else:
+        asyncio.run(input_loop(chat))
+
+    print("Quitting program...")
+
 if __name__ == '__main__':
-    print(json.dumps(files.open_json("./memory/memory.json"), indent=4))
-    # asyncio.run(main())
+    main()
