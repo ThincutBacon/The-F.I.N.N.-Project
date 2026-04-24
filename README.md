@@ -28,14 +28,29 @@ When trying to run this program, make sure to have the following set up:
 ## Files
 ___
 ### Directory Structure
-- modules
-  - file_handling.py
+- classes
+  - Chat.py
 - memory
   - memory.json
+- modules
+  - file_handling.py
+  - input_handling.py
+  - output_handling.py
 - driver.py
 - README.md
 - requirements.txt
 
+### classes
+A folder that contains class files.
+
+### Chat.py
+Contains the Chat class
+
+### memory
+A folder that contains json files accessible by the AI.
+
+### memory.json   
+Stores context for the AI to base their answers on.
 
 ### modules
 A folder that contains modules separated by purpose.
@@ -43,11 +58,11 @@ A folder that contains modules separated by purpose.
 ### file_handling.py    
 Contains functions for handling files.
 
-### memory
-A folder that contains json files accessible by the AI.
+### input_handling.py    
+Contains functions for handling input.
 
-### memory.json   
-Stores context for the AI to base their answers on.
+### output_handling.py    
+Contains functions for handling output.
 
 ### driver.py
 Where code is ran and tested.
