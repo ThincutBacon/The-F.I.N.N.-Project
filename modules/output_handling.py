@@ -55,5 +55,20 @@ async def print_response(chat, user_input):
     loading_task = asyncio.create_task(print_loading("Thinking"))
     response = await chat.generate_response(user_input)
     loading_task.cancel()
-    await loading_task
+    if loading_task.cancelled():
+        await loading_task
     print(f"F.I.N.N.:\n{response.strip()}", flush=True)
+
+
+async def print_save(chat):
+    """
+    Prints the saving process.
+
+    :param chat: A Chat object.
+    """
+    loading_task = asyncio.create_task(print_loading("Saving"))
+    response = await chat.save_data()
+    loading_task.cancel()
+    if loading_task.cancelled():
+        await loading_task
+    print(f"\n\n{response.strip()}\n", flush=True)
