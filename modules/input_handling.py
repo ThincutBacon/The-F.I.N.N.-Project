@@ -1,6 +1,6 @@
 """
 
-Functions that handle user input.
+Functions that relate to handling input.
 
 Kanon Nishiyama
 
