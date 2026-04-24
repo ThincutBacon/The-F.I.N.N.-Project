@@ -1,4 +1,4 @@
-# The F.I.N.N. Project
+# Project F.I.N.N.
 ___
 
 Here is a record of my process in trying to build a personalized 
