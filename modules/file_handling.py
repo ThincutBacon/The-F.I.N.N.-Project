@@ -12,10 +12,10 @@ import json
 
 def open_json(file_name):
     """
-    Opens a json file and returns data.
+    Opens a json file and returns it's contents.
 
-    :param file_name: A string of the name of the file.
-    :return: If successful, returns a dictionary containing data, otherwise, None.
+    :param file_name: The name of the file as a string.
+    :return: If successful, returns contents as a dictionary, otherwise, None.
     """
     try:
         with open(file_name, "r") as file:
@@ -30,10 +30,10 @@ def open_json(file_name):
 
 def save_json(data, file_name):
     """
-    Saves data as a json file.
+    Saves a dictionary as a json file.
 
     :param data: A dictionary.
-    :param file_name: A string of the name of the file.
+    :param file_name: The name of the file as a string.
     """
     try:
         with open(file_name, "w") as file:
