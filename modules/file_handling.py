@@ -41,4 +41,3 @@ def save_json(data, file_name):
 
     except IOError:
         print("File not found.")
-        return
