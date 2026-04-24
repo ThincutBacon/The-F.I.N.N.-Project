@@ -1,10 +1,26 @@
+"""
+
+Driver.
+
+Kanon Nishiyama
+
+Apr 20, 2025
+
+"""
+
 import asyncio
 
 from modules import input_handling
+from modules import output_handling
 from classes.Chat import Chat
 
 
 async def input_loop(chat):
+    """
+    Main input loop.
+
+    :param chat: a Chat object.
+    """
     print("F.I.N.N. is now online.", flush=True)
 
     while True:
@@ -16,26 +32,28 @@ async def input_loop(chat):
             if command == "quit":
                 return
             elif command == "save":
-                await chat.save_data()
-                print("\nMemory Saved.\n")
+                await output_handling.print_save(chat)
             else:
-                print("\nInvalid Command\n")
+                print("\n\nInvalid Command\n")
                 continue
         else:
-            response = await chat.get_response(user_input)
-            print(f"F.I.N.N.:\n{response}", flush=True)
+            await output_handling.print_response(chat, user_input)
 
-    print("\nGoodbye.")
+    print("\n\nGoodbye.")
 
 
 def main():
+    """
+    Main driving function.
+    """
     chat = Chat()
-    if chat is None:
-        print("F.I.N.N. has failed to run.")
+    if not chat.is_valid():
+        print("\nF.I.N.N. has failed to run.")
     else:
         asyncio.run(input_loop(chat))
 
-    print("Quitting program...")
+    print("\nQuitting program...")
+
 
 if __name__ == '__main__':
     main()
